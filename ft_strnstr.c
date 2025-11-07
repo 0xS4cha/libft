@@ -6,7 +6,7 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 13:34:35 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/06 15:57:09 by sservant         ###   ########lyon.fr   */
+/*   Updated: 2025/11/07 09:22:49 by sservant         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
 	size_t	i;
 	size_t	word_len;
-	char *ptr;
+	char	*ptr;
 
 	ptr = NULL;
 	i = 0;

@@ -6,15 +6,15 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 17:30:37 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/06 17:31:56 by sservant         ###   ########lyon.fr   */
+/*   Updated: 2025/11/07 09:24:50 by sservant         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int ft_isset(char c, char const *set)
+int	ft_isset(char c, char const *set)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (set[i])
@@ -25,17 +25,15 @@ int ft_isset(char c, char const *set)
 	return (0);
 }
 
-
-char *ft_strtrim(char const *s1, char const *set)
+char	*ft_strtrim(char const *s1, char const *set)
 {
-	int start;
-	int end;
-	int len;
-	char *new;
-	int i;
+	int		start;
+	int		end;
+	int		len;
+	char	*new;
+	int		i;
 
 	start = 0;
-
 	while (s1[start] && ft_isset(s1[start], set))
 		start++;
 	end = ft_strlen((char *) s1);

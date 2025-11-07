@@ -6,7 +6,7 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 10:38:19 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/06 15:40:23 by sservant         ###   ########lyon.fr   */
+/*   Updated: 2025/11/07 14:10:59 by sservant         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,21 @@
 # include <unistd.h>
 # include <stdlib.h>
 
+typedef struct t_list
+{
+	void			*content;
+	struct t_list	*next;
+}	t_list;
+
 int		ft_atoi(const char *nptr);
+char	*ft_itoa(int n);
+t_list	*ft_lstnew(void *content);
+char	*ft_strmapi(char const *str, char (*f)(unsigned int, char));
+void	ft_striteri(char *str, void (*f)(unsigned int, char*));
+void	ft_putchar_fd(char c, int fd);
+void	ft_putstr_fd(char *str, int fd);
+void	ft_putendl_fd(char *str, int fd);
+void	ft_putnbr_fd(int nb, int fd);
 void	ft_bzero(void *str, size_t n);
 void	*ft_calloc(size_t count, size_t size);
 int		ft_isalnum(int c);

@@ -6,7 +6,7 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 12:47:57 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/06 15:47:16 by sservant         ###   ########lyon.fr   */
+/*   Updated: 2025/11/07 09:27:10 by sservant         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 char	*ft_strchr(const char *str, int c)
 {
-	int	i;
-	char *ptr;
-	
+	int		i;
+	char	*ptr;
+
 	ptr = NULL;
 	i = 0;
 	while (str[i])
@@ -24,7 +24,7 @@ char	*ft_strchr(const char *str, int c)
 		if (str[i] == c)
 		{
 			ptr = &((char *)str)[i];
-			break;
+			break ;
 		}
 		i++;
 	}

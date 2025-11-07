@@ -6,16 +6,26 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 13:46:09 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/06 14:10:18 by sservant         ###   ########lyon.fr   */
+/*   Updated: 2025/11/07 13:33:36 by sservant         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
+int	ischarset(int first, int second)
+{
+	int	first_ok;
+	int	second_ok;
+
+	first_ok = (ft_isdigit(first) || first == '+' || first == '-');
+	second_ok = (second != '+' && second != '-');
+	return (first_ok && second_ok);
+}
+
 int	ft_atoi(const char *nptr)
 {
 	int		sign;
-	int	value;
+	int		value;
 	size_t	i;
 
 	i = 0;
@@ -23,12 +33,12 @@ int	ft_atoi(const char *nptr)
 	sign = 1;
 	while (nptr[i] == ' ' || (nptr[i] >= 9 && nptr[i] <= 13))
 		i++;
-	if ((nptr[i] == '+' || nptr[i] == '-' || ft_isdigit(nptr[i])) && !(nptr[i+1] == '+' || nptr[i+1] == '-'))
+	if (ischarset(nptr[i], nptr[i + 1]))
 	{
 		if (nptr[i] == '-')
 			sign = -sign;
 		if (!ft_isdigit(nptr[i]))
-		i++;
+			i++;
 	}
 	else
 		return (0);
