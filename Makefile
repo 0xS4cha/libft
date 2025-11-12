@@ -1,6 +1,6 @@
 NAME			= libft.a
 BONUS_DONE		= .bonus_done
-CFLAGS			= -Wall -Werror -Wextra -I. -MMD -MP
+CFLAGS			= -Wall -Werror -Wextra -MMD -MP
 C_FILES			= ft_atoi.c \
                 ft_bzero.c \
                 ft_calloc.c \

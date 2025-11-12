@@ -6,7 +6,7 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 17:30:37 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/10 15:53:22 by sservant         ###   ########lyon.fr   */
+/*   Updated: 2025/11/12 21:33:29 by sservant         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,25 +30,18 @@ char	*ft_strtrim(char const *s1, char const *set)
 	int		start;
 	int		end;
 	int		len;
-	char	*new;
-	int		i;
 
+	if (!s1 || !set)
+		return (NULL);
 	start = 0;
 	while (s1[start] && ft_isset(s1[start], set))
 		start++;
-	end = ft_strlen((const char *) s1);
+	end = ft_strlen(s1);
 	if (start == end)
 		return (ft_strdup(""));
 	end--;
 	while (end > start && ft_isset(s1[end], set))
 		end--;
 	len = end - start + 1;
-	new = ft_calloc(len + 1, sizeof(char));
-	if (!new)
-		return (0);
-	i = -1;
-	while (++i < len)
-		new[i] = s1[start + i];
-	new[i] = '\0';
-	return (new);
+	return (ft_substr(s1, start, len));
 }
