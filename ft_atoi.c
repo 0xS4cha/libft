@@ -6,13 +6,11 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 13:46:09 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/11 14:19:10 by sservant         ###   ########lyon.fr   */
+/*   Updated: 2025/11/12 09:50:09 by sservant         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-
-
 
 int	ft_atoi(const char *nptr)
 {
