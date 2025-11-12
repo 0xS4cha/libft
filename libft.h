@@ -6,7 +6,7 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 10:38:19 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/08 16:51:58 by sservant         ###   ########.fr       */
+/*   Updated: 2025/11/11 13:59:39 by sservant         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,13 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include <stdint.h>
+# include <limits.h>
 
-typedef struct t_list
+typedef struct s_list
 {
 	void			*content;
-	struct t_list	*next;
+	struct s_list	*next;
 }	t_list;
 
 int		ft_atoi(const char *nptr);
@@ -31,6 +33,8 @@ void	ft_lstdelone(t_list *lst, void (*del)(void *));
 void	ft_lstclear(t_list **lst, void (*del)(void *));
 char	*ft_strmapi(char const *str, char (*f)(unsigned int, char));
 t_list	*ft_lstlast(t_list *lst);
+t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
+char	*ft_strjoin(char const *s1, char const *s2);
 void	ft_lstadd_back(t_list **lst, t_list *new);
 void	ft_striteri(char *str, void (*f)(unsigned int, char*));
 void	ft_putchar_fd(char c, int fd);
@@ -54,7 +58,8 @@ char	**ft_split(char const *str, char c);
 char	*ft_strchr(const char *str, int c);
 char	*ft_strdup(const char *str);
 size_t	ft_strlcat(char *dst, const char *src, size_t size);
-int		ft_strlen(char *str);
+size_t	ft_strlen(const char *str);
+void	ft_lstiter(t_list *lst, void (*f)(void *));
 int		ft_strncmp(const char *s1, const char *s2, size_t n);
 char	*ft_strnstr(const char *big, const char *little, size_t len);
 char	*ft_strrchr(const char *s, int c);

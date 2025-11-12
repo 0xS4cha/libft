@@ -6,7 +6,7 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 13:34:35 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/07 09:22:49 by sservant         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 11:53:16 by sservant         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,25 +14,22 @@
 
 char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
+	size_t	little_len;
+	size_t	big_len;
 	size_t	i;
-	size_t	word_len;
-	char	*ptr;
 
-	ptr = NULL;
 	i = 0;
-	word_len = ft_strlen(((char *) little));
-	if (word_len == 0 || little[0] == '\0')
-		return ((char *) big);
-	if (!len)
-		return (ptr);
-	while (i <= (len - word_len))
+	big_len = ft_strlen(big);
+	little_len = ft_strlen(little);
+	if (little_len == 0 && little[0] == '\0')
+		return ((char *)big);
+	if (little_len > big_len || little_len > len)
+		return (NULL);
+	while (big[i] && i <= len - little_len)
 	{
-		if (!ft_strncmp(&big[i], little, word_len))
-		{
-			ptr = &((char *) big)[i];
-			return (ptr);
-		}
+		if (ft_strncmp(&big[i], little, little_len) == 0)
+			return ((char *)&big[i]);
 		i++;
 	}
-	return (ptr);
+	return (NULL);
 }

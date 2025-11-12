@@ -6,7 +6,7 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 16:55:50 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/06 14:18:02 by sservant         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 16:45:48 by sservant         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,9 @@ char	*ft_strdup(const char *str)
 	char	*copy;
 
 	i = 0;
-	copy = (char *) malloc((ft_strlen(((char *) str)) + 1));
+	copy = (char *)malloc((ft_strlen(((char *) str)) + 1));
+	if (!copy)
+		return (NULL);
 	while (str[i])
 	{
 		copy[i] = str[i];

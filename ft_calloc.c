@@ -6,7 +6,7 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 17:11:01 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/06 10:46:40 by sservant         ###   ########lyon.fr   */
+/*   Updated: 2025/11/11 13:55:52 by sservant         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@ void	*ft_calloc(size_t count, size_t size)
 	char	*tmp;
 
 	i = 0;
-	if ((size + count) == 0)
-		return (malloc(1));
+	if (count > 0 && size > SIZE_MAX / count)
+		return (NULL);
 	tmp = malloc(count * size);
 	if (!tmp)
 		return (NULL);

@@ -6,13 +6,13 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 09:55:43 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/05 13:28:57 by sservant         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 09:01:59 by sservant         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_strlen(char *str)
+size_t	ft_strlen(const char *str)
 {
 	int	i;
 

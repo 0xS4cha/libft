@@ -6,70 +6,74 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 17:45:30 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/07 13:27:38 by sservant         ###   ########lyon.fr   */
+/*   Updated: 2025/11/11 10:16:12 by sservant         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	wcount(const char *str, char c)
+static int	len_next_part(const char *str, char c)
 {
-	int	count;
-	int	x;
+	size_t	count;
 
 	count = 0;
-	x = 0;
-	while (*str)
+	while (str[count] && str[count] != c)
+		count++;
+	return (count);
+}
+
+static int	count_words(const char *str, char c)
+{
+	size_t	i;
+	size_t	count;
+
+	i = 0;
+	count = 0;
+	while (str[i])
 	{
-		if (*str != c && x == 0)
-		{
-			x = 1;
+		while (str[i] && str[i] == c)
+			i++;
+		if (str[i])
 			count++;
-		}
-		else if (*str == c)
-			x = 0;
-		str++;
+		while (str[i] && str[i] != c)
+			i++;
 	}
 	return (count);
 }
 
-void	fill_word(char *table, int len, int start, const char *str)
+static char	**clean_strings(char	**output, size_t k)
 {
-	int	i;
-
-	i = start;
-	while (str[i] && i < start + len)
-	{
-		table[i - start] = str[i];
-		i++;
-	}
-	table[i - start] = '\0';
+	while (k > 0)
+		free(output[--k]);
+	free(output);
+	return (0);
 }
 
-char	**ft_split(char const *str, char c)
+char	**ft_split(const char *str, char c)
 {
-	int		i;
-	int		end;
-	int		pos;
-	char	**table;
+	char	**output;
+	size_t	k;
+	size_t	len;
 
-	i = 0;
-	pos = 0;
-	table = ft_calloc((wcount(str, c) + 2), sizeof(char *));
-	while (str[i])
+	k = 0;
+	if (!str)
+		return (0);
+	output = ft_calloc(count_words(str, c) + 1, sizeof(char *));
+	if (!output)
+		return (0);
+	while (*str)
 	{
-		if (str[i] != c && (i == 0 || str[i - 1] == c) && pos < wcount(str, c))
+		while (*str && *str == c)
+			str++;
+		if (*str)
 		{
-			end = i + 1;
-			while (str[end] && str[end] != c)
-				end++;
-			table[pos] = ft_calloc((end - i + 1), sizeof(char));
-			fill_word(table[pos], (end - i), i, str);
-			pos++;
-			i = end;
+			len = len_next_part(str, c);
+			output[k] = ft_calloc(len + 1, sizeof(char));
+			if (!output[k])
+				return (clean_strings(output, k));
+			ft_memcpy(output[k++], str, len);
+			str += len;
 		}
-		i++;
 	}
-	table[pos] = 0;
-	return (table);
+	return (output);
 }

@@ -6,7 +6,7 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 13:29:21 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/06 10:54:32 by sservant         ###   ########lyon.fr   */
+/*   Updated: 2025/11/10 09:49:37 by sservant         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ int	ft_memcmp(const void *s1, const void *s2, size_t n)
 	if (!n)
 		return (n);
 	i = 0;
-	while ((((unsigned char *)s1)[i] || ((unsigned char *)s2)[i]) && i < n)
+	while (i < n)
 	{
 		if (((unsigned char *)s1)[i] != ((unsigned char *)s2)[i])
 			return (((unsigned char *)s1)[i] - ((unsigned char *)s2)[i]);
