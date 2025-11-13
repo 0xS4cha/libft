@@ -6,7 +6,7 @@
 /*   By: sservant <sservant@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/05 12:38:23 by sservant          #+#    #+#             */
-/*   Updated: 2025/11/06 12:53:48 by sservant         ###   ########lyon.fr   */
+/*   Updated: 2025/11/13 11:01:28 by sservant         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 	size_t	size_dst;
 
 	i = 0;
-	size_src = ft_strlen(((char *) src));
+	size_src = ft_strlen(src);
 	size_dst = ft_strlen(dst);
 	if (!size)
 		return (size_src);
