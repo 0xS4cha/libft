@@ -79,4 +79,4 @@ To run tests, run the following command
 
 ## Feedback
 
-If you have any feedback, please reach out to us at my discord <3
+If you have any feedback, please reach out to us at my discord ! <3
