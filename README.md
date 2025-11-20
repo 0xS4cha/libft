@@ -77,6 +77,12 @@ To run tests, run the following command
   make fclean bonus
 ```
 
+## Disclaimer
+
+⚠️ IMPORTANT — Educational use only:
+- Do not copy this code for assessed work in 42 or other courses.
+- Use this repository for study and reference only.
+
 ## Feedback
 
 If you have any feedback, please reach out to us at my discord ! <3
